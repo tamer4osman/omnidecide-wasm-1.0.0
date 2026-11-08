@@ -359,7 +359,7 @@ jobs:
   # -------------------------------------------------------------------
   browser:
     name: E - browser tests
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04 # pinned for Playwright 1.57.0 compatibility with Ubuntu 26.04
     needs: [wasm]
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
@@ -407,7 +407,7 @@ jobs:
   # -------------------------------------------------------------------
   benchmarks:
     name: F - benchmarks
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04 # pinned for Playwright 1.57.0 compatibility with Ubuntu 26.04
     needs: [wasm]
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
