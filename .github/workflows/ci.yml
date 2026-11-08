@@ -63,6 +63,9 @@ jobs:
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
 
+      - name: Ensure shell scripts have executable permissions
+        run: chmod +x build.sh build-native.sh fetch-kernel.sh scripts/*.sh
+
       - name: Verify pinned kernel source (commit, version, manifest, licenses)
         run: |
           set -euo pipefail
@@ -96,6 +99,9 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+
+      - name: Ensure shell scripts have executable permissions
+        run: chmod +x build.sh build-native.sh fetch-kernel.sh scripts/*.sh
 
       - name: Install cmake
         run: |
@@ -162,6 +168,9 @@ jobs:
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
 
+      - name: Ensure shell scripts have executable permissions
+        run: chmod +x build.sh build-native.sh fetch-kernel.sh scripts/*.sh
+
       # Pinned Emscripten setup action.  The historical
       # mymindstorm/setup-emsdk path redirects to the maintained
       # emscripten-core/setup-emsdk repository; v16 (2026-04-08) is the
@@ -223,6 +232,9 @@ jobs:
     needs: [native, wasm]
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+
+      - name: Ensure shell scripts have executable permissions
+        run: chmod +x build.sh build-native.sh fetch-kernel.sh scripts/*.sh
 
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
@@ -352,6 +364,9 @@ jobs:
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
 
+      - name: Ensure shell scripts have executable permissions
+        run: chmod +x build.sh build-native.sh fetch-kernel.sh scripts/*.sh
+
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
           node-version: ${{ env.NODE_VERSION }}
@@ -396,6 +411,9 @@ jobs:
     needs: [wasm]
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+
+      - name: Ensure shell scripts have executable permissions
+        run: chmod +x build.sh build-native.sh fetch-kernel.sh scripts/*.sh
 
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
@@ -442,6 +460,9 @@ jobs:
     if: always()
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+
+      - name: Ensure shell scripts have executable permissions
+        run: chmod +x build.sh build-native.sh fetch-kernel.sh scripts/*.sh
 
       - name: Download all job artifacts
         uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
